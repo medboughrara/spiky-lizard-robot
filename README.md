@@ -4,7 +4,7 @@
 
 An end-to-end biomimetic cursorial running lizard robot designed in **SolidWorks**, validated in **PyBullet (240 Hz)** and **NVIDIA Isaac Lab (PhysX 5 CUDA)**, engineered with an **ERC-clean KiCad 9.0.5 ESP32-WROOM-32E electronics architecture**, and ready for **3D printing and real-time running locomotion**.
 
-> **Full Engineering Project Report:** [`docs/Cursorial_Spiky_Lizard_Robot_Report.md`](docs/Cursorial_Spiky_Lizard_Robot_Report.md)
+> **Full Engineering Project Report:** **[PDF Version](docs/Cursorial_Spiky_Lizard_Robot_Report.pdf)** | **[Markdown Version](docs/Cursorial_Spiky_Lizard_Robot_Report.md)**
 
 ---
 
