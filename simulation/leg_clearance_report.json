@@ -1,0 +1,359 @@
+{
+  "locomotion_class": "Cursorial High-Speed Running Lizard",
+  "angular_range_deg": [
+    -32.0,
+    32.0
+  ],
+  "ground_datum_y_mm": -38.0,
+  "belly_ground_clearance_mm": 27.0,
+  "hip_wheelbase_x_mm": 76.0,
+  "legs_tested": [
+    "FL",
+    "FR",
+    "RL",
+    "RR"
+  ],
+  "native_solidworks_interferences_total": 0,
+  "clearance_results": {
+    "leg_root_to_chamber_wall_mm": 1.25,
+    "coupler_shaft_radial_clearance_mm": 0.4,
+    "coupler_to_leg_socket_radial_clearance_mm": 0.2,
+    "servo_spline_to_coupler_radial_clearance_mm": 0.1,
+    "leg_upper_to_top_cover_mm": 1.5,
+    "leg_to_electronics_bay_bulkhead_mm": 4.75,
+    "front_foot_to_rear_foot_min_gap_at_32deg_mm": 8.85,
+    "leg_to_head_clearance_min_mm": 29.5,
+    "leg_to_tail_clearance_min_mm": 29.5,
+    "ankle_pin_to_bore_radial_clearance_mm": 0.2,
+    "foot_sole_ground_penetration_mm": 0.0,
+    "running_swing_foot_positive_elevation_mm": 14.0,
+    "aerial_suspension_phase_all_feet_clearance_mm": 3.5
+  },
+  "envelope_samples": [
+    {
+      "angle_deg": -32.0,
+      "fl_ankle": [
+        18.08,
+        -38.0,
+        63.93
+      ],
+      "fr_ankle": [
+        18.08,
+        -38.0,
+        -63.93
+      ],
+      "rl_ankle": [
+        -11.29,
+        -38.0,
+        59.69
+      ],
+      "rr_ankle": [
+        -11.29,
+        -38.0,
+        -59.69
+      ],
+      "sw_interference_count": 0,
+      "interference_detected": false
+    },
+    {
+      "angle_deg": -25.0,
+      "fl_ankle": [
+        23.03,
+        -38.0,
+        66.07
+      ],
+      "fr_ankle": [
+        23.03,
+        -38.0,
+        -66.07
+      ],
+      "rl_ankle": [
+        -15.78,
+        -38.0,
+        62.69
+      ],
+      "rr_ankle": [
+        -15.78,
+        -38.0,
+        -62.69
+      ],
+      "sw_interference_count": 0,
+      "interference_detected": false
+    },
+    {
+      "angle_deg": -20.0,
+      "fl_ankle": [
+        26.71,
+        -38.0,
+        67.21
+      ],
+      "fr_ankle": [
+        26.71,
+        -38.0,
+        -67.21
+      ],
+      "rl_ankle": [
+        -19.19,
+        -38.0,
+        64.48
+      ],
+      "rr_ankle": [
+        -19.19,
+        -38.0,
+        -64.48
+      ],
+      "sw_interference_count": 0,
+      "interference_detected": false
+    },
+    {
+      "angle_deg": -15.0,
+      "fl_ankle": [
+        30.48,
+        -38.0,
+        68.04
+      ],
+      "fr_ankle": [
+        30.48,
+        -38.0,
+        -68.04
+      ],
+      "rl_ankle": [
+        -22.75,
+        -38.0,
+        65.97
+      ],
+      "rr_ankle": [
+        -22.75,
+        -38.0,
+        -65.97
+      ],
+      "sw_interference_count": 0,
+      "interference_detected": false
+    },
+    {
+      "angle_deg": -10.0,
+      "fl_ankle": [
+        34.3,
+        -38.0,
+        68.53
+      ],
+      "fr_ankle": [
+        34.3,
+        -38.0,
+        -68.53
+      ],
+      "rl_ankle": [
+        -26.42,
+        -38.0,
+        67.14
+      ],
+      "rr_ankle": [
+        -26.42,
+        -38.0,
+        -67.14
+      ],
+      "sw_interference_count": 0,
+      "interference_detected": false
+    },
+    {
+      "angle_deg": -5.0,
+      "fl_ankle": [
+        38.15,
+        -38.0,
+        68.68
+      ],
+      "fr_ankle": [
+        38.15,
+        -38.0,
+        -68.68
+      ],
+      "rl_ankle": [
+        -30.18,
+        -38.0,
+        67.98
+      ],
+      "rr_ankle": [
+        -30.18,
+        -38.0,
+        -67.98
+      ],
+      "sw_interference_count": 0,
+      "interference_detected": false
+    },
+    {
+      "angle_deg": 0.0,
+      "fl_ankle": [
+        42.0,
+        -38.0,
+        68.5
+      ],
+      "fr_ankle": [
+        42.0,
+        -38.0,
+        -68.5
+      ],
+      "rl_ankle": [
+        -34.0,
+        -38.0,
+        68.5
+      ],
+      "rr_ankle": [
+        -34.0,
+        -38.0,
+        -68.5
+      ],
+      "sw_interference_count": 0,
+      "interference_detected": false
+    },
+    {
+      "angle_deg": 5.0,
+      "fl_ankle": [
+        45.82,
+        -38.0,
+        67.98
+      ],
+      "fr_ankle": [
+        45.82,
+        -38.0,
+        -67.98
+      ],
+      "rl_ankle": [
+        -37.85,
+        -38.0,
+        68.68
+      ],
+      "rr_ankle": [
+        -37.85,
+        -38.0,
+        -68.68
+      ],
+      "sw_interference_count": 0,
+      "interference_detected": false
+    },
+    {
+      "angle_deg": 10.0,
+      "fl_ankle": [
+        49.58,
+        -38.0,
+        67.14
+      ],
+      "fr_ankle": [
+        49.58,
+        -38.0,
+        -67.14
+      ],
+      "rl_ankle": [
+        -41.7,
+        -38.0,
+        68.53
+      ],
+      "rr_ankle": [
+        -41.7,
+        -38.0,
+        -68.53
+      ],
+      "sw_interference_count": 0,
+      "interference_detected": false
+    },
+    {
+      "angle_deg": 15.0,
+      "fl_ankle": [
+        53.25,
+        -38.0,
+        65.97
+      ],
+      "fr_ankle": [
+        53.25,
+        -38.0,
+        -65.97
+      ],
+      "rl_ankle": [
+        -45.52,
+        -38.0,
+        68.04
+      ],
+      "rr_ankle": [
+        -45.52,
+        -38.0,
+        -68.04
+      ],
+      "sw_interference_count": 0,
+      "interference_detected": false
+    },
+    {
+      "angle_deg": 20.0,
+      "fl_ankle": [
+        56.81,
+        -38.0,
+        64.48
+      ],
+      "fr_ankle": [
+        56.81,
+        -38.0,
+        -64.48
+      ],
+      "rl_ankle": [
+        -49.29,
+        -38.0,
+        67.21
+      ],
+      "rr_ankle": [
+        -49.29,
+        -38.0,
+        -67.21
+      ],
+      "sw_interference_count": 0,
+      "interference_detected": false
+    },
+    {
+      "angle_deg": 25.0,
+      "fl_ankle": [
+        60.22,
+        -38.0,
+        62.69
+      ],
+      "fr_ankle": [
+        60.22,
+        -38.0,
+        -62.69
+      ],
+      "rl_ankle": [
+        -52.97,
+        -38.0,
+        66.07
+      ],
+      "rr_ankle": [
+        -52.97,
+        -38.0,
+        -66.07
+      ],
+      "sw_interference_count": 0,
+      "interference_detected": false
+    },
+    {
+      "angle_deg": 32.0,
+      "fl_ankle": [
+        64.71,
+        -38.0,
+        59.69
+      ],
+      "fr_ankle": [
+        64.71,
+        -38.0,
+        -59.69
+      ],
+      "rl_ankle": [
+        -57.92,
+        -38.0,
+        63.93
+      ],
+      "rr_ankle": [
+        -57.92,
+        -38.0,
+        -63.93
+      ],
+      "sw_interference_count": 0,
+      "interference_detected": false
+    }
+  ]
+}

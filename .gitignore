@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# SolidWorks lock/temp files
+~$*.SLDPRT
+~$*.SLDASM
+~$*.SLDDRW
+
+# KiCad local backups & lock files
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.lck
+~*.lck
+
+# PlatformIO / Arduino build outputs
+.pio/
+.vscode/
+build/
+
+# Logs & OS clutter
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,35 @@
+================================================================================
+  SPIKY LIZARD ROBOT — 3D PRINTING GUIDE & BUILD PLATE SETTINGS
+================================================================================
+Units: ALL STL files are already scaled in MILLIMETERS (1 unit = 1 mm), Z-up,
+       centered at X=0, Y=0, with the flat print face seated on Z = 0.
+Total Printed Parts Count: 20 pieces (4 hardware screws M2.5x8mm recommended).
+
+STL Filename                   | Qty | Size (X x Y x Z mm)    | Material    | Layer  | Infill        
+---------------------------------------------------------------------------------------------------------
+01_lizard_chassis_x1.stl       | x1  | 169.5 x 62.0 x 22.0    | PLA / PETG  | 0.20mm | 25% Gyroid    
+   -> Print belly flat on bed; pockets open upward (touching buildplate supports only)
+02_lizard_top_cover_x1.stl     | x1  | 169.0 x 58.0 x 13.4    | PLA / PETG  | 0.16mm | 25% Gyroid    
+   -> Flat inner roof down, dorsal spikes pointing straight up (no supports needed)
+03_spiky_head_x1.stl           | x1  | 36.4 x 44.4 x 26.6     | PLA         | 0.16mm | 20% Gyroid    
+   -> Flat underside down, spikes upward; light tree supports under chin/horns
+04_spiky_tail_x1.stl           | x1  | 19.8 x 107.8 x 16.8    | PLA / TPU   | 0.16mm | 20% Gyroid    
+   -> Underside flat on bed, tail spikes upward (use brim if needed)
+05_lizard_leg_left_x2.stl      | x2  | 54.0 x 35.7 x 14.5     | PETG / PLA+ | 0.16mm | 40% (4 walls) 
+   -> Laid flat on side so twin-leaf spring flexure prints with continuous layers
+06_lizard_leg_right_x2.stl     | x2  | 54.0 x 35.7 x 14.5     | PETG / PLA+ | 0.16mm | 40% (4 walls) 
+   -> Laid flat on side mirrored to left leg; print Qty=2 (FR & RR)
+07_lizard_foot_left_x2.stl     | x2  | 25.0 x 26.0 x 12.5     | PLA / PETG  | 0.16mm | 30% Grid      
+   -> Claw soles flat on bed, ankle tower upward; optional rubber pad on sole
+08_lizard_foot_right_x2.stl    | x2  | 25.0 x 26.0 x 12.5     | PLA / PETG  | 0.16mm | 30% Grid      
+   -> Claw soles flat on bed; print Qty=2 (FR & RR)
+09_hip_drive_coupler_x4.stl    | x4  | 10.0 x 10.0 x 4.5      | PETG / ABS  | 0.12mm | 100% Solid    
+   -> Flat collar down; presses onto MG90S servo output splines
+10_ankle_joint_pin_x4.stl      | x4  | 6.0 x 6.0 x 18.0       | PETG / ABS  | 0.12mm | 100% Solid    
+   -> Flanged head flat on bed, pin shaft pointing straight up (+18 mm)
+
+EXTRA MECHANICAL FASTENERS:
+  - 4x M2.5 x 8 mm screws (top cover into chassis waist bosses)
+  - 8x M2 self-tapping servo mounting screws (came with TowerPro MG90S boxes)
+  - 4x M2 x 6 mm servo horn screws (came with MG90S)
+================================================================================

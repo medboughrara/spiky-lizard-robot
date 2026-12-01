@@ -1,0 +1,45 @@
+================================================================================
+  SPIKY LIZARD ROBOT — SIMPLE CODE & UPLOAD GUIDE (ARDUINO IDE)
+================================================================================
+
+WHICH FILE SHOULD I UPLOAD FIRST?
+--------------------------------------------------------------------------------
+1. lizard_calibration_center.ino (Mount Servos First!)
+   - Open this sketch BEFORE tightening screws on your 4 hip couplers.
+   - Holds all servos (GPIO 16, 17, 18, 19, 25, 26) at exact 90 deg (1500 us).
+   - Mount each hip coupler & leg pointing straight outward from the side wall,
+     tighten the M2 horn screw, then unplug power.
+
+2. lizard_simple_run.ino (Simple Running Trot — Recommended Start!)
+   - Single-file code, NO extra Arduino libraries required!
+   - Waits 2 seconds on boot, then runs a smooth 2.5 Hz diagonal running trot
+     staying safely inside the +/-32 deg chassis clearance arc.
+   - Open Arduino Serial Monitor at 115200 baud for live control:
+       r = Start running     s = Stop & center legs
+       f = Walk/run straight l = Turn left     d = Turn right
+       + = Faster cadence    - = Slower cadence
+
+3. advanced_full_firmware/ (Optional Upgrade)
+   - Full PlatformIO / Arduino IDE project adding MPU-6050 IMU tilt safety
+     cutoff, gyro yaw stabilization, 2S LiPo battery voltage monitoring on
+     GPIO34, buzzer alarms, and a built-in Wi-Fi phone control webpage
+     (SSID: SpikyLizard_AP, pass: lizard1234 -> http://192.168.4.1).
+
+ARDUINO IDE SETUP STEPS (ESP32-WROOM-32E):
+--------------------------------------------------------------------------------
+1. Install "esp32 by Espressif Systems" in Arduino IDE Boards Manager.
+2. Connect USB-UART adapter to header J2 (+3V3, GND, TX0, RX0, EN, IO0)
+   - NOTE: Power servos from the 5V TPS54302 rail / 2S LiPo during movement,
+     never from a weak 3.3V USB-UART pin!
+3. Select Board: "ESP32 Dev Module"
+4. Upload Speed: "921600" | Serial Monitor Baud: "115200"
+5. If ESP32 does not auto-reset into bootloader, hold SW3 (BOOT), tap SW2
+   (RESET), release SW3, and click Upload.
+
+GPIO PINOUT QUICK CHECK (Must match 03_circuit_and_images/circuit_schematic.png):
+  GPIO 16 -> FL Hip MG90S (J6)       GPIO 25 -> Opt Neck Servo (J10)
+  GPIO 17 -> FR Hip MG90S (J7)       GPIO 26 -> Opt Tail Servo (J11)
+  GPIO 18 -> RL Hip MG90S (J8)       GPIO 21 / 22 -> MPU-6050 I2C SDA / SCL
+  GPIO 19 -> RR Hip MG90S (J9)       GPIO 34 -> 2S LiPo Battery Voltage (R1/R2)
+  GPIO 2  -> Blue Status LED         GPIO 4 / 23 -> Red Warn LED / Piezo Buzzer
+================================================================================

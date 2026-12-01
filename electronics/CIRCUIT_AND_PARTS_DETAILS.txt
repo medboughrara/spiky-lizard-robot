@@ -1,0 +1,84 @@
+================================================================================
+  SPIKY LIZARD ROBOT — CIRCUIT DETAILS, PINOUT & SHOPPING LIST
+================================================================================
+Open circuit_schematic.png, circuit_block_diagram.png, and wiring_harness_diagram.png
+with ANY image viewer (no KiCad or CAD software required!).
+
+1. OFF-BOARD ACTUATORS & BATTERY:
+   - 1x 2S 7.4V 450mAh - 650mAh 25C LiPo Battery (max size 34 x 24 x 13 mm)
+   - 4x TowerPro MG90S Metal-Gear Micro Servos (Hip Joints FL, FR, RL, RR)
+   - Optional: 2x MG90S/SG90 Servos (J10 Neck Yaw GPIO25, J11 Tail Wave GPIO26)
+   - Optional: PCA9685 16-ch I2C PWM board via J4 for full 21-DOF legs/tail
+
+2. ESP32-WROOM-32E WIRING TABLE (Exact Match to KiCad Schematic & Firmware):
+   GPIO 16 (Pin 27) --[220R R11]--> J6 Pin 1  : FL Hip MG90S Signal (Orange)
+   GPIO 17 (Pin 28) --[220R R12]--> J7 Pin 1  : FR Hip MG90S Signal (Orange)
+   GPIO 18 (Pin 30) --[220R R13]--> J8 Pin 1  : RL Hip MG90S Signal (Orange)
+   GPIO 19 (Pin 31) --[220R R14]--> J9 Pin 1  : RR Hip MG90S Signal (Orange)
+   GPIO 25 (Pin 10) --[220R R15]--> J10 Pin 1 : Opt Neck Servo Signal
+   GPIO 26 (Pin 11) --[220R R16]--> J11 Pin 1 : Opt Tail Base Servo Signal
+   GPIO 21 (Pin 33) --[4.7k PU ]--> U4 SDA    : MPU-6050 I2C Data (+ J4, J5)
+   GPIO 22 (Pin 36) --[4.7k PU ]--> U4 SCL    : MPU-6050 I2C Clock (+ J4, J5)
+   GPIO 27 (Pin 12) <-------------- U4 INT    : MPU-6050 Interrupt
+   GPIO 32 (Pin 8)  --------------> J5 Pin 5  : Opt VL53L0X ToF XSHUT
+   GPIO 14/13       <-------------> J3 3/4    : Opt UART2 RC Receiver / Telemetry
+   GPIO 34 (Pin 6)  <--[20k/10k]--- VBAT_SW   : 2S LiPo Voltage Sense (Vbat / 3)
+   GPIO 2  (Pin 24) --[330R R18]--> D3 Blue   : Running Status LED
+   GPIO 4  (Pin 26) --[330R R19]--> D4 Red    : Low-Battery / Tilt Warning LED
+   GPIO 23 (Pin 37) --[1k -> Q1]--> BZ1       : Active 5V Piezo Buzzer (w/ 1N4148)
+   NOTE: Servo J6-J11 Pin 2 = +5V (TPS54302 3A Buck), Pin 3 = Common GND
+
+3. POWER TREE SUMMARY:
+   2S LiPo (6.6-8.4V) -> F1 (5A PTC) -> SW1 (5A Switch) -> D1 (SS54 Reverse Prot)
+     -> U2 TPS54302 Buck (10uH inductor + 470uF surge cap) => +5.08V / 3A Servo Rail
+     -> U3 AMS1117-3.3 LDO => +3.3V Low-Noise ESP32 & MPU-6050 Rail (+D2 Green LED)
+
+4. COMPLETE ON-BOARD BOM (Exported from KiCad, 46 grouped rows = 65 parts):
+   Refs                       | Qty | Value                | Footprint
+   -----------------------------------------------------------------------------------------------
+   BZ1                        | 1   | PIEZO_BUZZER         | Buzzer_Beeper:Buzzer_12x9.5RM7.6
+   C1                         | 1   | 10uF_16V             | Capacitor_SMD:C_1206_3216Metric
+   C2,C3,C10,C11,C13,C15,C16  | 7   | 100nF                | Capacitor_SMD:C_0603_1608Metric
+   C4                         | 1   | 47pF                 | Capacitor_SMD:C_0603_1608Metric
+   C5,C6,C9                   | 3   | 22uF_10V             | Capacitor_SMD:C_0805_2012Metric
+   C7                         | 1   | 470uF_10V            | Capacitor_THT:CP_Radial_D8.0mm_P3.50mm
+   C8,C12                     | 2   | 10uF_10V             | Capacitor_SMD:C_0805_2012Metric
+   C14                        | 1   | 1uF                  | Capacitor_SMD:C_0603_1608Metric
+   C17                        | 1   | 2.2nF                | Capacitor_SMD:C_0603_1608Metric
+   D1                         | 1   | SS54_5A_40V          | Diode_SMD:D_SMC
+   D2                         | 1   | LED_PWR_GRN          | LED_SMD:LED_0603_1608Metric
+   D3                         | 1   | LED_RUN_BLU          | LED_SMD:LED_0603_1608Metric
+   D4                         | 1   | LED_WARN_RED         | LED_SMD:LED_0603_1608Metric
+   D5                         | 1   | 1N4148               | Diode_SMD:D_SOD-123
+   F1                         | 1   | 5A_PTC               | Fuse:Fuse_1812_4532Metric
+   J1                         | 1   | 2S_LiPo_7.4V         | Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical
+   J2                         | 1   | USB_UART_PROG        | Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical
+   J3                         | 1   | RC_UART2_TELEM       | Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical
+   J4                         | 1   | I2C_PCA9685_EXP      | Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical
+   J5                         | 1   | VL53L0X_TOF          | Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical
+   J6                         | 1   | MG90S_FL_HIP         | Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
+   J7                         | 1   | MG90S_FR_HIP         | Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
+   J8                         | 1   | MG90S_RL_HIP         | Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
+   J9                         | 1   | MG90S_RR_HIP         | Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
+   J10                        | 1   | SRV_NECK_OPT         | Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
+   J11                        | 1   | SRV_TAIL_OPT         | Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
+   L1                         | 1   | 10uH_4.5A            | Inductor_SMD:L_7.3x7.3_H4.5
+   Q1                         | 1   | MMBT2222A            | Package_TO_SOT_SMD:SOT-23
+   R1                         | 1   | 20k_1%               | Resistor_SMD:R_0603_1608Metric
+   R2                         | 1   | 10k_1%               | Resistor_SMD:R_0603_1608Metric
+   R3                         | 1   | 100k                 | Resistor_SMD:R_0603_1608Metric
+   R4                         | 1   | 24k                  | Resistor_SMD:R_0603_1608Metric
+   R5                         | 1   | 100k_1%              | Resistor_SMD:R_0603_1608Metric
+   R6                         | 1   | 13.3k_1%             | Resistor_SMD:R_0603_1608Metric
+   R7,R8,R21                  | 3   | 10k                  | Resistor_SMD:R_0603_1608Metric
+   R9,R10                     | 2   | 4.7k                 | Resistor_SMD:R_0603_1608Metric
+   R11-R16                    | 6   | 220R                 | Resistor_SMD:R_0603_1608Metric
+   R17-R19                    | 3   | 330R                 | Resistor_SMD:R_0603_1608Metric
+   R20                        | 1   | 1k                   | Resistor_SMD:R_0603_1608Metric
+   SW1                        | 1   | MAIN_PWR_5A          | Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm
+   SW2                        | 1   | RESET                | Button_Switch_THT:SW_PUSH_6mm
+   SW3                        | 1   | BOOT                 | Button_Switch_THT:SW_PUSH_6mm
+   U1                         | 1   | ESP32-WROOM-32E      | RF_Module:ESP32-WROOM-32E
+   U2                         | 1   | TPS54302_5V_3A       | Package_TO_SOT_SMD:SOT-23-6
+   U3                         | 1   | AMS1117-3.3          | Package_TO_SOT_SMD:SOT-223-3_TabPin2
+   U4                         | 1   | MPU-6050             | Sensor_Motion:InvenSense_QFN-24_4x4mm_P0.5mm

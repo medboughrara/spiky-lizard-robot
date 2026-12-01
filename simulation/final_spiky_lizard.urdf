@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="final_spiky_lizard">
+
+  <!-- ================= MATERIALS ================= -->
+  <material name="chassis_graphite"><color rgba="0.22 0.24 0.27 1.0"/></material>
+  <material name="cover_green"><color rgba="0.18 0.52 0.26 1.0"/></material>
+  <material name="reptile_green"><color rgba="0.24 0.62 0.30 1.0"/></material>
+  <material name="servo_blue"><color rgba="0.12 0.32 0.78 1.0"/></material>
+  <material name="pcb_green"><color rgba="0.08 0.28 0.14 1.0"/></material>
+  <material name="lipo_pack"><color rgba="0.18 0.45 0.78 1.0"/></material>
+  <material name="limb_bronze"><color rgba="0.72 0.56 0.32 1.0"/></material>
+  <material name="foot_pad"><color rgba="0.34 0.30 0.26 1.0"/></material>
+
+  <!-- ================= BASE / CHASSIS ================= -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.0 0.0 0.002" rpy="0 0 0"/>
+      <mass value="0.212"/>
+      <inertia ixx="0.000105" ixy="0.0" ixz="0.0" iyy="0.000420" iyz="0.0" izz="0.000480"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/base_chassis.stl" scale="1 1 1"/></geometry>
+      <material name="chassis_graphite"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/base_top_cover.stl" scale="1 1 1"/></geometry>
+      <material name="cover_green"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/base_servos.stl" scale="1 1 1"/></geometry>
+      <material name="servo_blue"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/base_esp32.stl" scale="1 1 1"/></geometry>
+      <material name="pcb_green"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/base_battery.stl" scale="1 1 1"/></geometry>
+      <material name="lipo_pack"/>
+    </visual>
+    <collision>
+      <origin xyz="0.001 0.0 0.002" rpy="0 0 0"/>
+      <geometry><box size="0.160 0.056 0.024"/></geometry>
+    </collision>
+  </link>
+
+  <!-- ================= SCULPTED SPIKY HEAD ================= -->
+  <link name="head_link">
+    <inertial>
+      <origin xyz="0.020 0.0 0.002" rpy="0 0 0"/>
+      <mass value="0.025"/>
+      <inertia ixx="0.000018" ixy="0.0" ixz="0.0" iyy="0.000020" iyz="0.0" izz="0.000022"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/head_spiky.stl" scale="1 1 1"/></geometry>
+      <material name="reptile_green"/>
+    </visual>
+    <collision>
+      <origin xyz="0.020 0.0 0.002" rpy="0 0 0"/>
+      <geometry><box size="0.040 0.032 0.022"/></geometry>
+    </collision>
+  </link>
+  <joint name="neck_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="head_link"/>
+    <origin xyz="0.082 0.0 0.0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.52" upper="0.52" effort="0.25" velocity="10.5"/>
+    <dynamics damping="0.02" friction="0.01"/>
+  </joint>
+
+  <!-- ================= 4x 2-DOF LEGS + 2-DOF LEVELING ANKLES ================= -->
+  <!-- LEG FL -->
+  <link name="fl_hip_coupler_link">
+    <inertial>
+      <origin xyz="0 0 0.001" rpy="0 0 0"/>
+      <mass value="0.010"/>
+      <inertia ixx="0.000015" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000015"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/coupler.stl" scale="1 1 1"/></geometry>
+      <material name="limb_bronze"/>
+    </visual>
+  </link>
+  <joint name="fl_hip_yaw_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="fl_hip_coupler_link"/>
+    <origin xyz="0.0380 0.0245 0.0035" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.56" upper="0.56" effort="0.45" velocity="12.0"/>
+    <dynamics damping="0.015" friction="0.01"/>
+  </joint>
+  <link name="fl_leg_link">
+    <inertial>
+      <origin xyz="0.002 0.0280 -0.010" rpy="0 0 0"/>
+      <mass value="0.015"/>
+      <inertia ixx="0.000018" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000018"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/leg_left.stl" scale="1 1 1"/></geometry>
+      <material name="limb_bronze"/>
+    </visual>
+    <collision>
+      <origin xyz="0.002 0.0280 -0.007" rpy="0 0 0"/>
+      <geometry><box size="0.012 0.036 0.022"/></geometry>
+    </collision>
+  </link>
+  <joint name="fl_hip_lift_joint" type="revolute">
+    <parent link="fl_hip_coupler_link"/>
+    <child link="fl_leg_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.38" upper="0.38" effort="0.60" velocity="12.0"/>
+    <dynamics damping="0.015" friction="0.01"/>
+  </joint>
+  <link name="fl_ankle_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.010"/>
+      <inertia ixx="0.000015" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000015"/>
+    </inertial>
+  </link>
+  <joint name="fl_ankle_yaw_joint" type="revolute">
+    <parent link="fl_leg_link"/>
+    <child link="fl_ankle_link"/>
+    <origin xyz="0.0040 0.0440 -0.02875" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.65" upper="0.65" effort="0.20" velocity="15.0"/>
+    <dynamics damping="0.01" friction="0.005"/>
+  </joint>
+  <link name="fl_foot_link">
+    <inertial>
+      <origin xyz="0.006 0.0 -0.008" rpy="0 0 0"/>
+      <mass value="0.010"/>
+      <inertia ixx="0.000015" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000015"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/foot_left.stl" scale="1 1 1"/></geometry>
+      <material name="foot_pad"/>
+    </visual>
+    <collision>
+      <origin xyz="0.007 0.0 -0.0110" rpy="0 0 0"/>
+      <geometry><box size="0.024 0.022 0.0035"/></geometry>
+    </collision>
+  </link>
+  <joint name="fl_ankle_roll_joint" type="revolute">
+    <parent link="fl_ankle_link"/>
+    <child link="fl_foot_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.45" upper="0.45" effort="0.25" velocity="15.0"/>
+    <dynamics damping="0.01" friction="0.005"/>
+  </joint>
+
+  <!-- LEG FR -->
+  <link name="fr_hip_coupler_link">
+    <inertial>
+      <origin xyz="0 0 0.001" rpy="0 0 0"/>
+      <mass value="0.010"/>
+      <inertia ixx="0.000015" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000015"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/coupler.stl" scale="1 1 1"/></geometry>
+      <material name="limb_bronze"/>
+    </visual>
+  </link>
+  <joint name="fr_hip_yaw_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="fr_hip_coupler_link"/>
+    <origin xyz="0.0380 -0.0245 0.0035" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.56" upper="0.56" effort="0.45" velocity="12.0"/>
+    <dynamics damping="0.015" friction="0.01"/>
+  </joint>
+  <link name="fr_leg_link">
+    <inertial>
+      <origin xyz="0.002 -0.0280 -0.010" rpy="0 0 0"/>
+      <mass value="0.015"/>
+      <inertia ixx="0.000018" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000018"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/leg_right.stl" scale="1 1 1"/></geometry>
+      <material name="limb_bronze"/>
+    </visual>
+    <collision>
+      <origin xyz="0.002 -0.0280 -0.007" rpy="0 0 0"/>
+      <geometry><box size="0.012 0.036 0.022"/></geometry>
+    </collision>
+  </link>
+  <joint name="fr_hip_lift_joint" type="revolute">
+    <parent link="fr_hip_coupler_link"/>
+    <child link="fr_leg_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.38" upper="0.38" effort="0.60" velocity="12.0"/>
+    <dynamics damping="0.015" friction="0.01"/>
+  </joint>
+  <link name="fr_ankle_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.010"/>
+      <inertia ixx="0.000015" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000015"/>
+    </inertial>
+  </link>
+  <joint name="fr_ankle_yaw_joint" type="revolute">
+    <parent link="fr_leg_link"/>
+    <child link="fr_ankle_link"/>
+    <origin xyz="0.0040 -0.0440 -0.02875" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.65" upper="0.65" effort="0.20" velocity="15.0"/>
+    <dynamics damping="0.01" friction="0.005"/>
+  </joint>
+  <link name="fr_foot_link">
+    <inertial>
+      <origin xyz="0.006 0.0 -0.008" rpy="0 0 0"/>
+      <mass value="0.010"/>
+      <inertia ixx="0.000015" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000015"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/foot_right.stl" scale="1 1 1"/></geometry>
+      <material name="foot_pad"/>
+    </visual>
+    <collision>
+      <origin xyz="0.007 0.0 -0.0110" rpy="0 0 0"/>
+      <geometry><box size="0.024 0.022 0.0035"/></geometry>
+    </collision>
+  </link>
+  <joint name="fr_ankle_roll_joint" type="revolute">
+    <parent link="fr_ankle_link"/>
+    <child link="fr_foot_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.45" upper="0.45" effort="0.25" velocity="15.0"/>
+    <dynamics damping="0.01" friction="0.005"/>
+  </joint>
+
+  <!-- LEG RL -->
+  <link name="rl_hip_coupler_link">
+    <inertial>
+      <origin xyz="0 0 0.001" rpy="0 0 0"/>
+      <mass value="0.010"/>
+      <inertia ixx="0.000015" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000015"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/coupler.stl" scale="1 1 1"/></geometry>
+      <material name="limb_bronze"/>
+    </visual>
+  </link>
+  <joint name="rl_hip_yaw_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="rl_hip_coupler_link"/>
+    <origin xyz="-0.0380 0.0245 0.0035" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.56" upper="0.56" effort="0.45" velocity="12.0"/>
+    <dynamics damping="0.015" friction="0.01"/>
+  </joint>
+  <link name="rl_leg_link">
+    <inertial>
+      <origin xyz="0.002 0.0280 -0.010" rpy="0 0 0"/>
+      <mass value="0.015"/>
+      <inertia ixx="0.000018" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000018"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/leg_left.stl" scale="1 1 1"/></geometry>
+      <material name="limb_bronze"/>
+    </visual>
+    <collision>
+      <origin xyz="0.002 0.0280 -0.007" rpy="0 0 0"/>
+      <geometry><box size="0.012 0.036 0.022"/></geometry>
+    </collision>
+  </link>
+  <joint name="rl_hip_lift_joint" type="revolute">
+    <parent link="rl_hip_coupler_link"/>
+    <child link="rl_leg_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.38" upper="0.38" effort="0.60" velocity="12.0"/>
+    <dynamics damping="0.015" friction="0.01"/>
+  </joint>
+  <link name="rl_ankle_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.010"/>
+      <inertia ixx="0.000015" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000015"/>
+    </inertial>
+  </link>
+  <joint name="rl_ankle_yaw_joint" type="revolute">
+    <parent link="rl_leg_link"/>
+    <child link="rl_ankle_link"/>
+    <origin xyz="0.0040 0.0440 -0.02875" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.65" upper="0.65" effort="0.20" velocity="15.0"/>
+    <dynamics damping="0.01" friction="0.005"/>
+  </joint>
+  <link name="rl_foot_link">
+    <inertial>
+      <origin xyz="0.006 0.0 -0.008" rpy="0 0 0"/>
+      <mass value="0.010"/>
+      <inertia ixx="0.000015" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000015"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/foot_left.stl" scale="1 1 1"/></geometry>
+      <material name="foot_pad"/>
+    </visual>
+    <collision>
+      <origin xyz="0.007 0.0 -0.0110" rpy="0 0 0"/>
+      <geometry><box size="0.024 0.022 0.0035"/></geometry>
+    </collision>
+  </link>
+  <joint name="rl_ankle_roll_joint" type="revolute">
+    <parent link="rl_ankle_link"/>
+    <child link="rl_foot_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.45" upper="0.45" effort="0.25" velocity="15.0"/>
+    <dynamics damping="0.01" friction="0.005"/>
+  </joint>
+
+  <!-- LEG RR -->
+  <link name="rr_hip_coupler_link">
+    <inertial>
+      <origin xyz="0 0 0.001" rpy="0 0 0"/>
+      <mass value="0.010"/>
+      <inertia ixx="0.000015" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000015"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/coupler.stl" scale="1 1 1"/></geometry>
+      <material name="limb_bronze"/>
+    </visual>
+  </link>
+  <joint name="rr_hip_yaw_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="rr_hip_coupler_link"/>
+    <origin xyz="-0.0380 -0.0245 0.0035" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.56" upper="0.56" effort="0.45" velocity="12.0"/>
+    <dynamics damping="0.015" friction="0.01"/>
+  </joint>
+  <link name="rr_leg_link">
+    <inertial>
+      <origin xyz="0.002 -0.0280 -0.010" rpy="0 0 0"/>
+      <mass value="0.015"/>
+      <inertia ixx="0.000018" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000018"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/leg_right.stl" scale="1 1 1"/></geometry>
+      <material name="limb_bronze"/>
+    </visual>
+    <collision>
+      <origin xyz="0.002 -0.0280 -0.007" rpy="0 0 0"/>
+      <geometry><box size="0.012 0.036 0.022"/></geometry>
+    </collision>
+  </link>
+  <joint name="rr_hip_lift_joint" type="revolute">
+    <parent link="rr_hip_coupler_link"/>
+    <child link="rr_leg_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.38" upper="0.38" effort="0.60" velocity="12.0"/>
+    <dynamics damping="0.015" friction="0.01"/>
+  </joint>
+  <link name="rr_ankle_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.010"/>
+      <inertia ixx="0.000015" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000015"/>
+    </inertial>
+  </link>
+  <joint name="rr_ankle_yaw_joint" type="revolute">
+    <parent link="rr_leg_link"/>
+    <child link="rr_ankle_link"/>
+    <origin xyz="0.0040 -0.0440 -0.02875" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.65" upper="0.65" effort="0.20" velocity="15.0"/>
+    <dynamics damping="0.01" friction="0.005"/>
+  </joint>
+  <link name="rr_foot_link">
+    <inertial>
+      <origin xyz="0.006 0.0 -0.008" rpy="0 0 0"/>
+      <mass value="0.010"/>
+      <inertia ixx="0.000015" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000015"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/foot_right.stl" scale="1 1 1"/></geometry>
+      <material name="foot_pad"/>
+    </visual>
+    <collision>
+      <origin xyz="0.007 0.0 -0.0110" rpy="0 0 0"/>
+      <geometry><box size="0.024 0.022 0.0035"/></geometry>
+    </collision>
+  </link>
+  <joint name="rr_ankle_roll_joint" type="revolute">
+    <parent link="rr_ankle_link"/>
+    <child link="rr_foot_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.45" upper="0.45" effort="0.25" velocity="15.0"/>
+    <dynamics damping="0.01" friction="0.005"/>
+  </joint>
+
+  <!-- ================= 4-SEGMENT ARTICULATED SCULPTED SPIKY TAIL ================= -->
+  <link name="tail_seg_1">
+    <inertial>
+      <origin xyz="-0.012 0.0 -0.003" rpy="0 0 0"/>
+      <mass value="0.008"/>
+      <inertia ixx="0.000015" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000015"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/tail_seg_1.stl" scale="1 1 1"/></geometry>
+      <material name="reptile_green"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.013 0.0 -0.003" rpy="0 0 0"/>
+      <geometry><box size="0.022 0.0160 0.0140"/></geometry>
+    </collision>
+  </link>
+  <joint name="tail_joint_1" type="revolute">
+    <parent link="base_link"/>
+    <child link="tail_seg_1"/>
+    <origin xyz="-0.07800 0.0 0.0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.35" upper="0.35" effort="0.20" velocity="15.0"/>
+    <dynamics damping="0.015" friction="0.005"/>
+  </joint>
+
+  <link name="tail_seg_2">
+    <inertial>
+      <origin xyz="-0.012 0.0 -0.003" rpy="0 0 0"/>
+      <mass value="0.007"/>
+      <inertia ixx="0.000015" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000015"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/tail_seg_2.stl" scale="1 1 1"/></geometry>
+      <material name="reptile_green"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.013 0.0 -0.003" rpy="0 0 0"/>
+      <geometry><box size="0.022 0.0135 0.0120"/></geometry>
+    </collision>
+  </link>
+  <joint name="tail_joint_2" type="revolute">
+    <parent link="tail_seg_1"/>
+    <child link="tail_seg_2"/>
+    <origin xyz="-0.02644 0.0 0.0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.35" upper="0.35" effort="0.20" velocity="15.0"/>
+    <dynamics damping="0.015" friction="0.005"/>
+  </joint>
+
+  <link name="tail_seg_3">
+    <inertial>
+      <origin xyz="-0.012 0.0 -0.003" rpy="0 0 0"/>
+      <mass value="0.006"/>
+      <inertia ixx="0.000015" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000015"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/tail_seg_3.stl" scale="1 1 1"/></geometry>
+      <material name="reptile_green"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.013 0.0 -0.003" rpy="0 0 0"/>
+      <geometry><box size="0.022 0.0110 0.0100"/></geometry>
+    </collision>
+  </link>
+  <joint name="tail_joint_3" type="revolute">
+    <parent link="tail_seg_2"/>
+    <child link="tail_seg_3"/>
+    <origin xyz="-0.02644 0.0 0.0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.35" upper="0.35" effort="0.20" velocity="15.0"/>
+    <dynamics damping="0.015" friction="0.005"/>
+  </joint>
+
+  <link name="tail_seg_4">
+    <inertial>
+      <origin xyz="-0.012 0.0 -0.003" rpy="0 0 0"/>
+      <mass value="0.005"/>
+      <inertia ixx="0.000015" ixy="0" ixz="0" iyy="0.000015" iyz="0" izz="0.000015"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="sim_meshes/tail_seg_4.stl" scale="1 1 1"/></geometry>
+      <material name="reptile_green"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.013 0.0 -0.003" rpy="0 0 0"/>
+      <geometry><box size="0.022 0.0085 0.0080"/></geometry>
+    </collision>
+  </link>
+  <joint name="tail_joint_4" type="revolute">
+    <parent link="tail_seg_3"/>
+    <child link="tail_seg_4"/>
+    <origin xyz="-0.02644 0.0 0.0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.35" upper="0.35" effort="0.20" velocity="15.0"/>
+    <dynamics damping="0.015" friction="0.005"/>
+  </joint>
+
+</robot>
